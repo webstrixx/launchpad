@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Science Society | Launching Soon</title>
+
+  <style>
+    /* Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #000; /* Black background */
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .logo-text {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #00ff7f;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      animation: fadeIn 1.5s ease-in-out;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      animation: slideInDown 1.2s ease-in-out;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-bottom: 30px;
+      max-width: 600px;
+      line-height: 1.6;
+      animation: slideInUp 1.4s ease-in-out;
+    }
+
+    .launch {
+      background: rgba(0, 255, 127, 0.1);
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #00ff7f;
+      border: 2px solid #00ff7f;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 2s ease-in-out;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .launch:hover {
+      background: rgba(0, 255, 127, 0.2);
+      transform: scale(1.05);
+    }
+
+    .countdown {
+      font-size: 1.5rem;
+      margin-top: 20px;
+      color: #00ff7f;
+      font-weight: 600;
+    }
+
+    .reveal {
+      margin-top: 25px;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .reveal .typed-link {
+      color: #00ff7f;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      display: block;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      border-right: 2px solid #00ff7f;
+      width: fit-content;
+      margin: 0 auto 15px;
+      overflow: hidden;
+    }
+
+    .reveal a {
+      background: #00ff7f;
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .reveal a:hover {
+      background: #00cc66;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      color: #999;
+      font-size: 0.9rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    footer span {
+      color: #00ff7f;
+      font-weight: 600;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .logo-text { font-size: 2rem; }
+      h1 { font-size: 2rem; }
+      p { font-size: 1rem; }
+      .reveal a { padding: 10px 25px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="logo-text">DSS × CMRIT</div>
+
+  <h1>Data Science Society</h1>
+  <p>Unleashing the Power of Data at CMR Institute of Technology, Hyderabad</p>
+
+  <div class="launch" id="launchBtn">🚀 Launch</div>
+  <div class="countdown" id="countdown"></div>
+
+  <div class="reveal" id="reveal">
+    <span class="typed-link" id="typedLink"></span>
+    <a href="https://dsscmrithydpages.vercel.app/" target="_blank">Visit DSS Website</a>
+  </div>
+
+  <footer>Powered by <span>GearUp</span></footer>
+
+  <script>
+    const launchBtn = document.getElementById('launchBtn');
+    const countdownEl = document.getElementById('countdown');
+    const revealEl = document.getElementById('reveal');
+    const typedLink = document.getElementById('typedLink');
+
+    launchBtn.addEventListener('click', () => {
+      launchBtn.style.display = 'none';
+      let timeLeft = 10;
+      countdownEl.textContent = `Launching in ${timeLeft}s...`;
+
+      const countdown = setInterval(() => {
+        timeLeft--;
+        countdownEl.textContent = `Launching in ${timeLeft}s...`;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          countdownEl.textContent = 'Launch Successful 🎉';
+          revealEl.style.display = 'block';
+          typeWriterEffect("dsscmrithydpages.vercel.app", typedLink);
+        }
+      }, 1000);
+    });
+
+    function typeWriterEffect(text, element) {
+      let index = 0;
+      const speed = 100;
+      function type() {
+        if (index < text.length) {
+          element.textContent += text.charAt(index);
+          index++;
+          setTimeout(type, speed);
+        } else {
+          element.style.borderRight = "none";
+        }
+      }
+      type();
+    }
+  </script>
+</body>
+</html>
